@@ -11,6 +11,7 @@ export default function RatingSelector({
       <div className="flex gap-2">
         {[1, 2, 3, 4, 5].map(n => (
           <button
+            type="button"
             key={n}
             onClick={() => onChange(n)}
             className={`flex-1 py-3 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
