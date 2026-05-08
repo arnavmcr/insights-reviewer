@@ -22,6 +22,9 @@ export async function POST(req: NextRequest) {
   if (!insightId || !reviewerName || rating === undefined) {
     return NextResponse.json({ error: 'missing fields' }, { status: 400 })
   }
+  if (typeof rating !== 'number' || !Number.isInteger(rating) || rating < 1 || rating > 5) {
+    return NextResponse.json({ error: 'invalid rating' }, { status: 400 })
+  }
 
   const { error } = await supabase.from('ratings').insert({
     insight_id: insightId,
