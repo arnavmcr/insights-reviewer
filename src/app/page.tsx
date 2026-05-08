@@ -42,6 +42,7 @@ export default function Page() {
   function handleNameSubmit(name: string) {
     localStorage.setItem('reviewer_name', name)
     setReviewerName(name)
+    setLoading(true)
     fetchRatedIds(name)
   }
 
@@ -53,27 +54,31 @@ export default function Page() {
     setSubmitting(true)
     setSubmitError(null)
 
-    const res = await fetch('/api/rate', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        insightId: current.id,
-        reviewerName,
-        rating,
-        comment,
-      }),
-    })
+    try {
+      const res = await fetch('/api/rate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          insightId: current.id,
+          reviewerName,
+          rating,
+          comment,
+        }),
+      })
 
-    if (!res.ok) {
-      setSubmitError('Failed to save. Please try again.')
+      if (!res.ok) {
+        setSubmitError('Failed to save. Please try again.')
+        return
+      }
+
+      setRatedIds(prev => [...prev, current.id])
+      setRating(null)
+      setComment('')
+    } catch {
+      setSubmitError('Network error. Please try again.')
+    } finally {
       setSubmitting(false)
-      return
     }
-
-    setRatedIds(prev => [...prev, current.id])
-    setRating(null)
-    setComment('')
-    setSubmitting(false)
   }
 
   if (loading) return null
