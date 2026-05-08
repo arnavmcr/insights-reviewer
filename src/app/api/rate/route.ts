@@ -16,7 +16,12 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  const { insightId, reviewerName, rating, comment } = await req.json()
+  let body: { insightId?: string; reviewerName?: string; rating?: unknown; comment?: string }
+  try { body = await req.json() } catch { return NextResponse.json({ error: 'invalid json' }, { status: 400 }) }
+  const { insightId, reviewerName, rating, comment } = body
+  if (!insightId || !reviewerName || rating === undefined) {
+    return NextResponse.json({ error: 'missing fields' }, { status: 400 })
+  }
 
   const { error } = await supabase.from('ratings').insert({
     insight_id: insightId,
