@@ -4,7 +4,7 @@ function SecondaryField({ label, text }: { label: string; text: string }) {
   return (
     <div>
       <p className="text-xs font-semibold text-indigo-300 uppercase tracking-wider mb-1">{label}</p>
-      <p className="text-xs text-indigo-500 leading-relaxed">{text}</p>
+      <p className="text-xs text-indigo-700 leading-relaxed">{text}</p>
     </div>
   )
 }
@@ -36,7 +36,7 @@ export default function InsightCard({ insight }: { insight: Insight }) {
         {/* Insight — hero treatment */}
         <div className="bg-indigo-50 border-l-[3px] border-indigo-600 rounded-r-lg px-4 py-3">
           <p className="text-xs font-bold text-indigo-600 uppercase tracking-wider mb-1.5">Insight</p>
-          <p className="text-sm font-semibold text-indigo-950 leading-snug">{insight.insight}</p>
+          <p className="text-sm font-semibold text-indigo-950 leading-snug break-words">{insight.insight}</p>
         </div>
 
         <SecondaryField label="Premise" text={insight.premise} />
