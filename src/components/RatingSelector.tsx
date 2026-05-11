@@ -21,6 +21,7 @@ export default function RatingSelector({
           <button
             type="button"
             key={n}
+            aria-pressed={value === n}
             onClick={() => onChange(n)}
             className={`flex-1 py-2 rounded-lg text-center transition-colors cursor-pointer ${
               value === n
